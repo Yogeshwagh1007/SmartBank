@@ -23,9 +23,14 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Build Backend') {
             steps {
-                echo 'SmartBank build stage will be configured next.'
+                 dir('smartbank-backend') {
+                  sh '''
+                    chmod +x mvnw
+                   ./mvnw clean package -DskipTests
+                '''
+                }
             }
         }
 
