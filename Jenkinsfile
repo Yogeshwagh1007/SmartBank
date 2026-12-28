@@ -56,6 +56,18 @@ pipeline {
             }
         }
 
+
+        stage('Docker Build') {
+    steps {
+        echo 'Building SmartBank Docker images...'
+
+        sh '''
+            docker build -t smartbank-backend:latest ./smartbank-backend
+            docker build -t smartbank-frontend:latest ./SmartBank_Frontend_UI
+        '''
+    }
+}
+
         stage('Deploy') {
             steps {
                 echo 'SmartBank deployment will be configured next.'
