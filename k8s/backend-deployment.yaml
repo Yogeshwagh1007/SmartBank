@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: backend-deployment
+  labels:
+    app: smartbank-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smartbank-backend
+
+  template:
+    metadata:
+      labels:
+        app: smartbank-backend
+    spec:
+      containers:
+        - name: smartbank-backend
+          image: smartbank-backend:latest
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8080    
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mysql://mysql-service:3306/smartbank"
+
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "smartbankuser"  
+            
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_PASSWORD
+
+            - name: SMARTBANK_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: smartbank-jwt-secret
+                  key: jwt-secret

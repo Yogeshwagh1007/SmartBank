@@ -1,0 +1,27 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Kubernetes secrets
+k8s/*secret*.yaml
+k8s/*secret*.yml
+
+# React
+**/node_modules/
+**/dist/
+
+# Spring Boot
+**/target/
+**/build/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
