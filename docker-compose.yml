@@ -25,7 +25,7 @@ services:
       start_period: 30s
 
   backend:
-    build: ./smartbank-backend
+    image: smartbank-backend:latest
     container_name: smartbank-backend
     restart: unless-stopped
 
@@ -43,7 +43,7 @@ services:
         condition: service_healthy
 
   frontend:
-    build: ./SmartBank_Frontend_UI
+    image: smartbank-frontend:latest
     container_name: smartbank-frontend
     restart: unless-stopped
 

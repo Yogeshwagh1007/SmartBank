@@ -68,11 +68,23 @@ pipeline {
     }
 }
 
-        stage('Deploy') {
-            steps {
-                echo 'SmartBank deployment will be configured next.'
-            }
+       stage('Deploy') {
+    steps {
+        echo 'Deploying SmartBank using Docker Compose...'
+
+        withCredentials([
+            file(credentialsId: 'smartbank-env', variable: 'ENV_FILE')
+        ]) {
+            sh '''
+                docker compose \
+                  -p smartbank \
+                  --env-file "$ENV_FILE" \
+                  -f docker-compose.yml \
+                  up -d --no-deps backend frontend
+            '''
         }
+    }
+}
     }
 
     post {
